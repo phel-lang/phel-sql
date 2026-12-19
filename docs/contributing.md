@@ -41,7 +41,7 @@ For focused work run one file:
 vendor/bin/phel test tests/sql/where-test.phel
 ```
 
-CI runs `composer test` on PHP 8.5. Run `composer format` before you push.
+CI runs `composer test` on PHP 8.6. Run `composer format` before you push.
 
 ```phel
 phel:1> (require phel.sql :as sql)
