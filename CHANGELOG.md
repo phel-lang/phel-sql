@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Columns named like an operator tag (`div`, `%`, `*`, `+`, `-`, `||`) can no longer be aliased or ordered as `[:div :d]` or `[:div :desc]`. Use a string name: `["div" :d]` (#47)
 - Error messages name the clause they came from (`in :join: ...`) and suggest the closest clause, WHERE operator or expression tag, or the snake_case spelling of a kebab-case identifier. The message text changed, so callers matching on it must update. The exception class is still `InvalidArgumentException` (#43)
 - A single remaining item in `:and` or `:or` renders without parentheses (`a = ?`, not `(a = ?)`). The meaning is unchanged (#42)
+- `[:rollup x]` and `[:cube x]` no longer mean an alias outside `:group-by`; they throw. Use a string name such as `["rollup" :r]` for an alias (#49)
+- `sql/format` is faster: wide map-row INSERTs about 2.2x, typical SELECTs about 18%.
+- Docs list every identifier position that renders a string verbatim, including `:set` keys, function names, cast types and aliases (#17)
+- The README links to the list of identifier positions that render a string verbatim (#17)
+- Keyword identifiers are validated: only letters, digits, `_`, `$`, dots between parts and a bare `*` are accepted, so `(keyword user-input)` cannot inject SQL. Use a string or `[:raw ...]` for other names (#18)
+- `[:= x nil]` and `[:!= x nil]` compile to `IS NULL` and `IS NOT NULL` instead of comparing with a bound NULL (#19)
 
 ### Fixed
 
@@ -37,15 +43,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Error messages show offending values as Phel literals (`:bogus`, `{:a 1}`) instead of a `var_export` dump of internals (#15)
 - Tagged forms, aliases and `:for` reject extra or malformed elements, and window frame offsets must be non-negative (#16)
 - Clauses accept lists and lazy seqs again, string `:columns` work with map rows, an empty `:columns` reports itself, and keyword identifiers allow non-ASCII letters (#35)
-
-### Changed
-
-- `[:rollup x]` and `[:cube x]` no longer mean an alias outside `:group-by`; they throw. Use a string name such as `["rollup" :r]` for an alias (#49)
-- `sql/format` is faster: wide map-row INSERTs about 2.2x, typical SELECTs about 18%.
-- Docs list every identifier position that renders a string verbatim, including `:set` keys, function names, cast types and aliases (#17)
-- The README links to the list of identifier positions that render a string verbatim (#17)
-- Keyword identifiers are validated: only letters, digits, `_`, `$`, dots between parts and a bare `*` are accepted, so `(keyword user-input)` cannot inject SQL. Use a string or `[:raw ...]` for other names (#18)
-- `[:= x nil]` and `[:!= x nil]` compile to `IS NULL` and `IS NOT NULL` instead of comparing with a bound NULL (#19)
 
 ## [0.2.1] - 2026-10-07
 
