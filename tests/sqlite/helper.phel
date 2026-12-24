@@ -27,7 +27,7 @@
   "Prepare and execute a [sql params] tuple. Returns the rows as a vector of vectors."
   [pdo [query params]]
   (let [stmt (.prepare pdo query)]
-    ; execute() binds everything as text, which breaks integer comparisons
+    ;; execute() binds everything as text, which breaks integer comparisons
     (foreach [i value params]
       (.bindValue stmt (inc i) value (if (int? value) \PDO/PARAM_INT \PDO/PARAM_STR)))
     (.execute stmt)

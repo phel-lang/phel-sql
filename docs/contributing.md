@@ -32,6 +32,7 @@ Files in `src/phel/sql/`:
 composer install
 composer test        # every deftest under tests/
 composer format      # format the Phel source
+composer lint        # find unused and shadowed names
 composer repl
 ```
 
@@ -41,7 +42,7 @@ For focused work run one file:
 vendor/bin/phel test tests/sql/where-test.phel
 ```
 
-CI runs `composer test` on PHP 8.6. Run `composer format` before you push.
+CI runs `composer format:check`, `composer lint`, `composer test` and `composer smoke` on PHP 8.6.
 
 ```phel
 phel:1> (require phel.sql :as sql)

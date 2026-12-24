@@ -41,10 +41,10 @@
          (new \InvalidArgumentException
               (if split
                 (let [path (php/substr msg 3 (- split 3))
-                      rest (php/substr msg (+ split 2))]
+                      tail (php/substr msg (+ split 2))]
                   (if (= label (get (php/explode " > " path) 0))
                     msg
-                    (str "in " label " > " path ": " rest)))
+                    (str "in " label " > " path ": " tail)))
                 (let [own (str label " ")]
                   (str "in " label ": "
                        (if (php/str_starts_with msg own) (php/substr msg (php/strlen own)) msg))))

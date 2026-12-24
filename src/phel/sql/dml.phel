@@ -40,7 +40,7 @@
    it is computed once per statement. A name the row lacks gives nil."
   [row column-names rendered]
   (let [by-name (into {} (map (fn [k] [(get rendered k) (get row k)]) (keys row)))]
-    (vec (map (fn [name] (get by-name name)) column-names))))
+    (vec (map (fn [column] (get by-name column)) column-names))))
 
 (defn- check-rows-not-empty! [rows]
   (when (some (fn [r] (zero? (count r))) rows)
