@@ -21,12 +21,12 @@
 (defn- emit-set-item [x]
   (if (grouping-form? x) (nested-grouping-error x) (ident+ x)))
 
-(defn- emit-grouping-set [set]
+(defn- emit-grouping-set [group]
   (cond
-    (grouping-form? set) (emit-grouping-form set)
-    (sequential? set)    (let [parts (mapv emit-set-item set)]
-                           [(str "(" (str/join ", " (sqls-of parts)) ")") (params-of parts)])
-    :else                (bad-arg (str ":grouping-sets expects each set to be a vector or list, got: " (show set)))))
+    (grouping-form? group) (emit-grouping-form group)
+    (sequential? group)    (let [parts (mapv emit-set-item group)]
+                             [(str "(" (str/join ", " (sqls-of parts)) ")") (params-of parts)])
+    :else                  (bad-arg (str ":grouping-sets expects each set to be a vector or list, got: " (show group)))))
 
 (defn- emit-grouping-form [form]
   (let [tag   (first form)

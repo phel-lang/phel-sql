@@ -1,0 +1,6 @@
+;; `phel lint` exits 1 only on errors. These are warnings by default, so promote
+;; them: `composer lint` and CI should fail on them.
+{:rules {:phel/unused-require   :error
+         :phel/unused-import    :error
+         :phel/unused-binding   :error
+         :phel/shadowed-core-fn :error}}
