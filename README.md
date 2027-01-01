@@ -18,7 +18,7 @@ Inspired by [HoneySQL](https://github.com/seancorfield/honeysql).
 composer require phel-lang/phel-sql
 ```
 
-Requires PHP 8.6+ and `phel-lang/phel-lang` 1.0+.
+Requires PHP 8.6+ and `phel-lang/phel-lang` 1.1+.
 
 ## Use it
 

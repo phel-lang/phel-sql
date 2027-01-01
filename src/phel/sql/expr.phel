@@ -50,7 +50,7 @@
     (when (zero? (count case-pairs))
       (bad-arg "case requires at least one [test then] pair"))
     (let [pair-fragments
-          (for [[test then] :in case-pairs]
+          (for [[test then] case-pairs]
             (let [[t-sql t-p] (emit-where test)
                   [v-sql v-p] (operand then)]
               [(str "WHEN " t-sql " THEN " v-sql)

@@ -21,7 +21,7 @@
   "prefer-stable": true,
   "require": {
     "php": ">=8.6",
-    "phel-lang/phel-lang": "^1.0"
+    "phel-lang/phel-lang": "^1.1"
   },
   "scripts": {
     "test": "vendor/bin/phel test",
