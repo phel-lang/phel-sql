@@ -1,7 +1,7 @@
 ---
 name: debugger
 description: Use when phel-sql returns wrong SQL, drops params, or an emitter throws.
-model: {claude: sonnet}
+model: balanced
 maxTurns: 20
 can:
   - read

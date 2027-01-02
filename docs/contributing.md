@@ -114,13 +114,13 @@ The form then works everywhere an identifier or operand is accepted, including i
 
 ## AI tool config
 
-Instructions for AI coding tools live in `.agnostic-ai/` and are managed with [agnostic-ai](https://agnostic-ai.org/). The files in `.claude/`, `.codex/`, `.agents/`, `CLAUDE.md` and `AGENTS.md` are generated and ignored by Git. After cloning, run:
+Instructions for AI coding tools live in `.agnostic-ai/` and are managed with [agnostic-ai](https://agnostic-ai.org/). The files in `.claude/`, `.codex/`, `.agents/`, `CLAUDE.md` and `AGENTS.md` are generated. Git tracks only the instructions (`CLAUDE.md`, `AGENTS.md` and `.claude/rules/`). After cloning, run:
 
 ```bash
 agnostic-ai sync
 ```
 
-Edit the sources in `.agnostic-ai/`, then sync again. `agnostic-ai sync --check` fails when generated files are out of date.
+Edit the sources in `.agnostic-ai/`, sync again and commit the result. CI fails when the tracked files do not match.
 
 ## Reporting bugs
 

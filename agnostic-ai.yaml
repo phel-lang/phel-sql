@@ -1,7 +1,7 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/Chemaclass/agnostic-ai/v0.91.0/docs/schemas/config.schema.json
-requires: ">=0.91.0"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Chemaclass/agnostic-ai/v0.107.0/docs/schemas/config.schema.json
+requires: ">=0.107.0"
 version: 1
-builtins: [handoff]
+builtins: [handoff, autosync]
 
 targets:
   - claude
@@ -10,5 +10,10 @@ targets:
 # Set to error to fail sync when a target cannot represent a spec.
 on-unsupported: warn
 
+models:
+  balanced: {claude: sonnet, codex: terra, effort: medium}
+
 gitignore:
   enabled: true
+  # Cloud agents start from a clone, so commit the instructions they read.
+  commit: [instructions]

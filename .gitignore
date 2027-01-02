@@ -20,12 +20,9 @@ phel-config-local.php
 /.agnostic-ai/packs/
 /.claude/.agnostic-ai-permissions.json
 /.claude/.agnostic-ai-permissions.json.bak
-/.claude/README.md
-/.claude/README.md.bak
 /.claude/agent-memory-local/
 /.claude/agents/
 /.claude/hooks/
-/.claude/rules/
 /.claude/scheduled_tasks.lock
 /.claude/scheduled_tasks.lock.bak
 /.claude/settings.json
@@ -33,8 +30,6 @@ phel-config-local.php
 /.claude/settings.local.json
 /.claude/settings.local.json.bak
 /.claude/skills/
-/.claude/statusline.sh
-/.claude/statusline.sh.bak
 /.claude/worktrees/
 /.codex/agents/
 /.codex/config.toml
@@ -42,13 +37,5 @@ phel-config-local.php
 /.codex/hooks.json
 /.codex/hooks.json.bak
 /.codex/hooks/
-/AGENTS.md
-/AGENTS.md.bak
-/CLAUDE.md
-/CLAUDE.md.bak
 /agnostic-ai.local.yaml
-/src/AGENTS.md
-/src/AGENTS.md.bak
-/tests/AGENTS.md
-/tests/AGENTS.md.bak
 # <<< agnostic-ai (managed) <<<

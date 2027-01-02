@@ -19,7 +19,7 @@ Emitter design, dispatch maps and the steps to add a clause, WHERE operator or t
 ## Commands
 
 - `composer test`: `vendor/bin/phel test`, every deftest under `tests/`.
-- `vendor/bin/phel test tests/sql/<topic>-test.phel`: one file, while working.
+- `vendor/bin/phel test tests/sql/<topic>-test.phel`: one file, while working. `--filter=<name>` runs one test.
 - `composer format`: format Phel source.
 - `composer repl`: interactive REPL.
 
@@ -35,4 +35,4 @@ Emitter design, dispatch maps and the steps to add a clause, WHERE operator or t
 - Sources stay under `src/phel/`, so compiled output mirrors the namespace path. Moving them breaks `(load ...)` in built code.
 - Every error is an `InvalidArgumentException` raised with `bad-arg`, with the offending value (`show`). Never drop unknown input silently.
 - `thrown-with-msg?` in `phel.test` compares the message for equality, not by regex.
-- Generated files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`, `.agents/`) are ignored. Edit `.agnostic-ai/`, then run `agnostic-ai sync`.
+- `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/` and `.agents/` are generated. Edit `.agnostic-ai/`, then run `agnostic-ai sync`.
