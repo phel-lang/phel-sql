@@ -1,6 +1,0 @@
-command: .claude/hooks/format-phel.sh
-description: Format Phel files after every edit or write.
-event: PostToolUse
-matcher: Edit|Write
-name: posttooluse-edit-write-format-phel
-timeout: 30

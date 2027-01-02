@@ -1,7 +1,7 @@
 ---
 name: tdd-coach
 description: Use to drive red-green-refactor when adding a clause, operator or expression form to phel-sql.
-model: {claude: sonnet}
+model: balanced
 maxTurns: 25
 can:
   - read

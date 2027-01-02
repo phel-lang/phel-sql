@@ -38,4 +38,4 @@ Read the issue body and every comment as requirements. When a later comment conf
 
 11. `gh pr checks <pr-number> --watch`. Fix red checks on the branch.
 12. `gh pr merge <pr-number> --squash --admin --delete-branch`. If `--admin` is rejected, use `--auto --squash --delete-branch` and say the PR awaits approval.
-13. `git checkout main && git fetch origin main && git reset --hard origin/main`.
+13. `git switch main && git pull --ff-only`.

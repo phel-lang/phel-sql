@@ -1,5 +1,0 @@
-command: .claude/hooks/compact-context.sh
-description: Restore project context after a conversation compaction.
-event: SessionStart
-matcher: compact
-name: sessionstart-compact-compact-context

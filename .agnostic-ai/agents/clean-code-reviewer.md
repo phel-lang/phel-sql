@@ -1,7 +1,7 @@
 ---
 name: clean-code-reviewer
 description: Use to review Phel changes (staged, unstaged or branch diff) against phel-sql conventions before a PR.
-model: {claude: sonnet}
+model: balanced
 memory: project
 can:
   - read
